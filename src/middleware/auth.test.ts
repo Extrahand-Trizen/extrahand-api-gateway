@@ -49,12 +49,8 @@ function fakeRes(): Res {
   };
 }
 
-function accessToken(
-  uid: string,
-  secret = TEST_ACCESS_SECRET,
-  tokenId = 'token-1',
-): string {
-  return jwt.sign({ sub: uid, sid: 'session-1', tid: tokenId, pid: `profile-${uid}` }, secret, {
+function accessToken(uid: string, secret = TEST_ACCESS_SECRET): string {
+  return jwt.sign({ sub: uid, sid: 'session-1', pid: `profile-${uid}` }, secret, {
     issuer: ISSUER,
     audience: AUDIENCE,
     expiresIn: '5m',
