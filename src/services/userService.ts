@@ -58,6 +58,13 @@ export class UserService extends BaseService {
     );
   }
 
+  async getPartnerCategories(): Promise<AxiosResponse<ApiResponse<unknown>>> {
+    const config = this.addServiceAuth({});
+    return this.handleRequest(() =>
+      this.client.get<ApiResponse<unknown>>('/api/v1/profiles/partner-categories', config)
+    );
+  }
+
   async createPartnerCategoryRequest(
     categoryId: string,
     requestedSkills: string[],

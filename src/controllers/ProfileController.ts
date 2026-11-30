@@ -4,6 +4,15 @@ import { handleServiceError } from '../utils/errorHandler.js';
 import { Profile } from '../types/api.js';
 
 export class ProfileController {
+  async getPartnerCategories(_req: Request, res: Response, _next: NextFunction): Promise<void> {
+    try {
+      const response = await userService.getPartnerCategories();
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'ProfileController.getPartnerCategories');
+    }
+  }
+
   async getProfile(req: Request, res: Response, _next: NextFunction): Promise<void> {
     try {
       const userId = req.params.userId || req.user?.uid;
