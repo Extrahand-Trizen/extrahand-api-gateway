@@ -25,6 +25,11 @@ logger.info('📋 [Profiles Router] Registering routes:', {
 // Search profiles (must come before /:userId)
 router.get('/search', authMiddleware, profileController.searchProfiles.bind(profileController));
 
+router.get(
+  '/partner-categories',
+  profileController.getPartnerCategories.bind(profileController),
+);
+
 // Nearby helpers — find taskers near the caller's location (must come before /:userId)
 router.get('/nearby-helpers', authMiddleware, profileController.getNearbyHelpers.bind(profileController));
 
