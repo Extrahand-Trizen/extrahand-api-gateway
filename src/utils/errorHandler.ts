@@ -2,6 +2,15 @@ import { Response } from 'express';
 import logger from '../config/logger.js';
 import { ServiceError } from '../types/service.js';
 
+const REFUND_REJECTED_MESSAGE =
+  'We are unable to process your refund at the moment. Please contact our support team for assistance. Your cancellation has not been completed.';
+
+function formatServiceErrorMessage(message: string): string {
+  return /refunds cannot be created on your account/i.test(message)
+    ? REFUND_REJECTED_MESSAGE
+    : message;
+}
+
 export function handleServiceError(
   error: unknown,
   res: Response,
@@ -52,11 +61,16 @@ export function handleServiceError(
         ? upstreamMessage
         : undefined) ||
       error.message;
+    const formattedError = formatServiceErrorMessage(displayError);
+    const responseData =
+      errorData && typeof errorData === 'object' && !Array.isArray(errorData)
+        ? { ...errorData, error: formattedError }
+        : error.data;
 
     res.status(error.status).json({
       success: false,
-      error: displayError,
-      data: error.data,
+      error: formattedError,
+      data: responseData,
       service: error.service,
     });
     return;
