@@ -55,6 +55,24 @@ export class BookingController {
     }
   }
 
+  async listMyPendingRefundFollowUps(
+    req: Request,
+    res: Response,
+    _next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({ success: false, error: 'Authentication required' });
+        return;
+      }
+
+      const response = await taskService.listMyPendingRefundFollowUps(req.user);
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookingController.listMyPendingRefundFollowUps');
+    }
+  }
+
   async getSlotAvailability(
     req: Request,
     res: Response,

@@ -1904,6 +1904,18 @@ export class TaskService extends BaseService {
     );
   }
 
+  async listMyPendingRefundFollowUps(
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(this.forwardUserAuth(userToken));
+    return this.handleRequest(() =>
+      this.client.get<ApiResponse<any>>(
+        '/api/v1/bookings/refund-follow-ups/mine',
+        config
+      )
+    );
+  }
+
   async cancelBookingOrderItem(
     orderId: string,
     body: { taskId: string; reason?: string },
