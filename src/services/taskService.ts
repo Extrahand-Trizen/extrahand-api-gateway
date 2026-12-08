@@ -2129,6 +2129,26 @@ export class TaskService extends BaseService {
   }
 
   /**
+   * POST /api/v1/book-now/service-area-change-preview
+   * Previews unstarted partner jobs affected by a proposed service-area change.
+   */
+  async previewPartnerServiceAreaChange(
+    body: { workAreas: string[]; location?: unknown },
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(
+      this.forwardUserAuth(userToken, { timeout: 60_000 })
+    );
+    return this.handleRequest(() =>
+      this.client.post<ApiResponse<any>>(
+        '/api/v1/book-now/service-area-change-preview',
+        body,
+        config
+      )
+    );
+  }
+
+  /**
    * PATCH /api/v1/book-now/tasks/:id/status
    * Partner updates the status of their own active Book Now task.
    */

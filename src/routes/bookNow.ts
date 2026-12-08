@@ -212,6 +212,32 @@ router.get(
   },
 );
 
+router.post(
+  '/service-area-change-preview',
+  authMiddleware,
+  async (req: Request, res: Response): Promise<void> => {
+    try {
+      const workAreas: unknown = req.body?.workAreas;
+      if (!Array.isArray(workAreas) || !workAreas.every((area) => typeof area === 'string')) {
+        res.status(400).json({ success: false, error: 'Work areas must be provided' });
+        return;
+      }
+
+      const userToken = req.user as UserToken;
+      const response = await taskService.previewPartnerServiceAreaChange(
+        {
+          workAreas,
+          location: req.body?.location,
+        },
+        userToken,
+      );
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookNowController.previewPartnerServiceAreaChange');
+    }
+  },
+);
+
 /**
  * PATCH /api/v1/book-now/tasks/:id/status
  * Proxy: task-service /api/v1/book-now/tasks/:id/status
