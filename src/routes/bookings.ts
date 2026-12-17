@@ -7,6 +7,26 @@ const router = Router();
 router.post('/', authMiddleware, bookingController.createBooking.bind(bookingController));
 router.get('/mine', authMiddleware, bookingController.listMyBookings.bind(bookingController));
 router.get(
+  '/maintenance-packages/mine',
+  authMiddleware,
+  bookingController.listMyMaintenancePackages.bind(bookingController),
+);
+router.post(
+  '/maintenance-packages/:orderId/visits/:itemId/schedule',
+  authMiddleware,
+  bookingController.scheduleMaintenancePackageVisit.bind(bookingController),
+);
+router.post(
+  '/maintenance-packages/:orderId/visits/:itemId/reschedule',
+  authMiddleware,
+  bookingController.rescheduleMaintenancePackageVisit.bind(bookingController),
+);
+router.post(
+  '/maintenance-packages/:orderId/groups/:packageGroupId/cancel',
+  authMiddleware,
+  bookingController.cancelMaintenancePackage.bind(bookingController),
+);
+router.get(
   '/refund-follow-ups/mine',
   authMiddleware,
   bookingController.listMyPendingRefundFollowUps.bind(bookingController),

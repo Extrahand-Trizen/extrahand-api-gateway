@@ -1904,6 +1904,83 @@ export class TaskService extends BaseService {
     );
   }
 
+  async listMyMaintenancePackages(
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(this.forwardUserAuth(userToken));
+    return this.handleRequest(() =>
+      this.client.get<ApiResponse<any>>(
+        "/api/v1/bookings/maintenance-packages/mine",
+        config
+      )
+    );
+  }
+
+  async scheduleMaintenancePackageVisit(
+    orderId: string,
+    itemId: string,
+    body: {
+      scheduledDate: string;
+      scheduledTimeStart: string;
+      scheduledTimeEnd?: string;
+      timeSlot?: 'morning' | 'midday' | 'afternoon' | 'evening';
+    },
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(
+      this.forwardUserAuth(userToken, { timeout: 60_000 })
+    );
+    return this.handleRequest(() =>
+      this.client.post<ApiResponse<any>>(
+        `/api/v1/bookings/maintenance-packages/${encodeURIComponent(orderId)}/visits/${encodeURIComponent(itemId)}/schedule`,
+        body,
+        config
+      )
+    );
+  }
+
+  async rescheduleMaintenancePackageVisit(
+    orderId: string,
+    itemId: string,
+    body: {
+      scheduledDate: string;
+      scheduledTimeStart: string;
+      scheduledTimeEnd?: string;
+      timeSlot?: 'morning' | 'midday' | 'afternoon' | 'evening';
+      reason?: string;
+    },
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(
+      this.forwardUserAuth(userToken, { timeout: 60_000 })
+    );
+    return this.handleRequest(() =>
+      this.client.post<ApiResponse<any>>(
+        `/api/v1/bookings/maintenance-packages/${encodeURIComponent(orderId)}/visits/${encodeURIComponent(itemId)}/reschedule`,
+        body,
+        config
+      )
+    );
+  }
+
+  async cancelMaintenancePackage(
+    orderId: string,
+    packageGroupId: string,
+    body: { reason?: string },
+    userToken: UserToken
+  ): Promise<AxiosResponse<ApiResponse<any>>> {
+    const config = this.addServiceAuth(
+      this.forwardUserAuth(userToken, { timeout: 60_000 })
+    );
+    return this.handleRequest(() =>
+      this.client.post<ApiResponse<any>>(
+        `/api/v1/bookings/maintenance-packages/${encodeURIComponent(orderId)}/groups/${encodeURIComponent(packageGroupId)}/cancel`,
+        body,
+        config
+      )
+    );
+  }
+
   async listMyPendingRefundFollowUps(
     userToken: UserToken
   ): Promise<AxiosResponse<ApiResponse<any>>> {

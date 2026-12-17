@@ -55,6 +55,105 @@ export class BookingController {
     }
   }
 
+  async listMyMaintenancePackages(
+    req: Request,
+    res: Response,
+    _next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({ success: false, error: 'Authentication required' });
+        return;
+      }
+
+      res.setHeader('X-Served-By', 'api-gateway');
+      res.setHeader('X-Target-Service', 'task-service');
+
+      const response = await taskService.listMyMaintenancePackages(req.user);
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookingController.listMyMaintenancePackages');
+    }
+  }
+
+  async scheduleMaintenancePackageVisit(
+    req: Request,
+    res: Response,
+    _next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({ success: false, error: 'Authentication required' });
+        return;
+      }
+
+      res.setHeader('X-Served-By', 'api-gateway');
+      res.setHeader('X-Target-Service', 'task-service');
+
+      const response = await taskService.scheduleMaintenancePackageVisit(
+        req.params.orderId,
+        req.params.itemId,
+        req.body,
+        req.user,
+      );
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookingController.scheduleMaintenancePackageVisit');
+    }
+  }
+
+  async rescheduleMaintenancePackageVisit(
+    req: Request,
+    res: Response,
+    _next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({ success: false, error: 'Authentication required' });
+        return;
+      }
+
+      res.setHeader('X-Served-By', 'api-gateway');
+      res.setHeader('X-Target-Service', 'task-service');
+
+      const response = await taskService.rescheduleMaintenancePackageVisit(
+        req.params.orderId,
+        req.params.itemId,
+        req.body,
+        req.user,
+      );
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookingController.rescheduleMaintenancePackageVisit');
+    }
+  }
+
+  async cancelMaintenancePackage(
+    req: Request,
+    res: Response,
+    _next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({ success: false, error: 'Authentication required' });
+        return;
+      }
+
+      res.setHeader('X-Served-By', 'api-gateway');
+      res.setHeader('X-Target-Service', 'task-service');
+
+      const response = await taskService.cancelMaintenancePackage(
+        req.params.orderId,
+        req.params.packageGroupId,
+        { reason: req.body?.reason },
+        req.user,
+      );
+      res.status(response.status).json(response.data);
+    } catch (error) {
+      handleServiceError(error, res, 'BookingController.cancelMaintenancePackage');
+    }
+  }
+
   async listMyPendingRefundFollowUps(
     req: Request,
     res: Response,
