@@ -10,6 +10,7 @@ logs/
 .vscode/
 .idea/
 *.md 
+!/README.md
 test-services.js
 test-gateway-flow.js
 # package-lock.json is committed for CI (npm ci / Actions cache)
